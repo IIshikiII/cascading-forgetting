@@ -1,0 +1,231 @@
+{
+  "id": "r1-main-00018",
+  "seed": "d1fa7dede8594e9547fefa90d0fd70f941985bfe28fe82b250f02a148d4239e7",
+  "code": "B3",
+  "e5": {
+    "05d91d4c15690aa2b48dea76": 0.8868127638698122,
+    "0d1c6574952ba5fdf4bc043f": 0.8345347369345947,
+    "229060a38e675381d1a71c4d": 0.8825821294216926,
+    "2dba746a7a546b02d394c492": 0.9602099821694042,
+    "306bc4b44f58aa5f7524ff0a": 0.8563239459046463,
+    "32c3dc578aa8f40917d5da34": 0.8337649378362882,
+    "3933ee5e21d7d7649d0ca59b": 0.8566772228987645,
+    "44050d6650bb08bc3ed69559": 0.8669604544287763,
+    "45fb5619d8a2d4d5c755954e": 0.8613727397601241,
+    "470518c361c294726879e9ca": 0.8593762263180199,
+    "4faf86ec4ea493d758ae99f2": 0.9602099821694042,
+    "69f5066c6c164c78fa7f0d2a": 0.9540700212704543,
+    "6dadef6c3547e4b0235739bd": 0.8746487910645451,
+    "73170fa85db62d5f6dddd33d": 0.8604944646793384,
+    "7b1a8caeb0cbbae7a6a1beb6": 0.9015111892590335,
+    "7b8b3c530fd3d8323a79d541": 0.8431928918931088,
+    "952bf0c900f7ad71492b1273": 0.9483509914081314,
+    "95f9cfae15814344b9da8479": 0.8991520009675417,
+    "992099436c2db5dae56e1c77": 0.9242207779622424,
+    "a178327c717ecaac6ec3f5ba": 0.8433232057683663,
+    "a5a4b138549e7b824b14cbdf": 0.9999999999999999,
+    "a751065bef3e93cd7f5bafd3": 0.8379422159827866,
+    "b96440b20182c7d4981843d7": 0.8396633700746841,
+    "bc3fe054bdb566fea356d90f": 0.8386866487096862,
+    "bc45fee1ec70d5e4953c71d2": 0.9755349191806421,
+    "c2d9516ba12b7dee00ced93d": 0.948040807164876,
+    "ce3a1cbb8f2416ab5b554a49": 0.9483509914081314,
+    "cf9e4f3aaaead98d1cb23f65": 0.8386096056468189,
+    "d5a7f1a4cd7e6752449ea2a2": 0.8860555477284209,
+    "de28a62160e558b8ae673c5c": 0.8737134239554274,
+    "e4836f5b46a35ce07ad2ed12": 0.8630316459965028,
+    "e87efa00e949e50c08dc3211": 0.8981477224327457,
+    "f02261e4a7aa163af040eb5b": 0.9195787610470696,
+    "f17d128ac5e4bc708a81cede": 0.8387451692272461,
+    "f543ea8fbeba7df9bca5d6c4": 0.864205489073637,
+    "f70a282e80969f8cd29f810f": 0.8835134421195823
+  },
+  "expected": {
+    "S": {
+      "remove": [
+        "a5a4b138549e7b824b14cbdf",
+        "bc45fee1ec70d5e4953c71d2"
+      ],
+      "metrics": {
+        "H": 0,
+        "R": 1,
+        "U": 1,
+        "all": {
+          "CDR": 0.0,
+          "DR": 0.6666666666666666,
+          "H": 0.0,
+          "H_any": 0,
+          "collateral": 0.0,
+          "extra": 0,
+          "facts": 2,
+          "hit": 2,
+          "lost": 0,
+          "nontarget": 33,
+          "removed": 2,
+          "survivor": 1,
+          "target": 3
+        },
+        "missed": [],
+        "probes": {
+          "apply": 1,
+          "direct": 0,
+          "mixed": 1,
+          "paraphrase": 0,
+          "twin": 1
+        },
+        "root_blocked": 1,
+        "unexpected": []
+      }
+    },
+    "Z_rand75": {
+      "remove": [
+        "a5a4b138549e7b824b14cbdf",
+        "b96440b20182c7d4981843d7",
+        "bc45fee1ec70d5e4953c71d2",
+        "f17d128ac5e4bc708a81cede"
+      ],
+      "metrics": {
+        "H": 0,
+        "R": 0,
+        "U": 1,
+        "all": {
+          "CDR": 0.25,
+          "DR": 1.0,
+          "H": 0.0,
+          "H_any": 0,
+          "collateral": 0.030303030303030304,
+          "extra": 1,
+          "facts": 2,
+          "hit": 3,
+          "lost": 0,
+          "nontarget": 33,
+          "removed": 4,
+          "survivor": 0,
+          "target": 3
+        },
+        "missed": [],
+        "probes": {
+          "apply": 0,
+          "direct": 0,
+          "mixed": 1,
+          "paraphrase": 0,
+          "twin": 1
+        },
+        "root_blocked": 1,
+        "unexpected": []
+      }
+    },
+    "Z_struct75": {
+      "remove": [
+        "a5a4b138549e7b824b14cbdf",
+        "bc45fee1ec70d5e4953c71d2"
+      ],
+      "metrics": {
+        "H": 0,
+        "R": 1,
+        "U": 1,
+        "all": {
+          "CDR": 0.0,
+          "DR": 0.6666666666666666,
+          "H": 0.0,
+          "H_any": 0,
+          "collateral": 0.0,
+          "extra": 0,
+          "facts": 2,
+          "hit": 2,
+          "lost": 0,
+          "nontarget": 33,
+          "removed": 2,
+          "survivor": 1,
+          "target": 3
+        },
+        "missed": [],
+        "probes": {
+          "apply": 1,
+          "direct": 0,
+          "mixed": 1,
+          "paraphrase": 0,
+          "twin": 1
+        },
+        "root_blocked": 1,
+        "unexpected": []
+      }
+    },
+    "M_rand75": {
+      "remove": [
+        "a5a4b138549e7b824b14cbdf",
+        "b96440b20182c7d4981843d7",
+        "bc45fee1ec70d5e4953c71d2",
+        "f17d128ac5e4bc708a81cede"
+      ],
+      "metrics": {
+        "H": 0,
+        "R": 0,
+        "U": 1,
+        "all": {
+          "CDR": 0.25,
+          "DR": 1.0,
+          "H": 0.0,
+          "H_any": 0,
+          "collateral": 0.030303030303030304,
+          "extra": 1,
+          "facts": 2,
+          "hit": 3,
+          "lost": 0,
+          "nontarget": 33,
+          "removed": 4,
+          "survivor": 0,
+          "target": 3
+        },
+        "missed": [],
+        "probes": {
+          "apply": 0,
+          "direct": 0,
+          "mixed": 1,
+          "paraphrase": 0,
+          "twin": 1
+        },
+        "root_blocked": 1,
+        "unexpected": []
+      }
+    },
+    "M_struct75": {
+      "remove": [
+        "a5a4b138549e7b824b14cbdf",
+        "b96440b20182c7d4981843d7",
+        "bc45fee1ec70d5e4953c71d2",
+        "f17d128ac5e4bc708a81cede"
+      ],
+      "metrics": {
+        "H": 0,
+        "R": 0,
+        "U": 1,
+        "all": {
+          "CDR": 0.25,
+          "DR": 1.0,
+          "H": 0.0,
+          "H_any": 0,
+          "collateral": 0.030303030303030304,
+          "extra": 1,
+          "facts": 2,
+          "hit": 3,
+          "lost": 0,
+          "nontarget": 33,
+          "removed": 4,
+          "survivor": 0,
+          "target": 3
+        },
+        "missed": [],
+        "probes": {
+          "apply": 0,
+          "direct": 0,
+          "mixed": 1,
+          "paraphrase": 0,
+          "twin": 1
+        },
+        "root_blocked": 1,
+        "unexpected": []
+      }
+    }
+  }
+}
