@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 412" width="1000" height="412" role="img" aria-labelledby="title desc">
+<title id="title">Exposure after revocation with 30 of 40 links retained</title>
+<desc id="desc">In both cohorts, losing both inputs at each summary raises exposure for Z and lowers it for M. Whiskers show simultaneous intervals per cohort.</desc>
+<rect x="0" y="0" width="1000" height="412" rx="18" fill="#101116"/>
+<g font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif" fill="#F4F4F6">
+<text x="32" y="43" fill="#f5f5f7" font-size="24" font-weight="650" text-anchor="start">How the location of ten missing links changes exposure</text>
+<text x="32" y="76" fill="#b1b6c6" font-size="18" font-weight="500" text-anchor="start">Grouped minus random loss, percentage points</text>
+<text x="964" y="76" fill="#b1b6c6" font-size="17" font-weight="500" text-anchor="end">30 / 40 links visible</text>
+<path d="M313 112L313 337" fill="none" stroke="#32343e" stroke-width="1" stroke-linecap="round"/>
+<text x="313" y="363" fill="#b4b9ca" font-size="16" font-weight="500" text-anchor="middle">−15</text>
+<path d="M418 112L418 337" fill="none" stroke="#32343e" stroke-width="1" stroke-linecap="round"/>
+<text x="418" y="363" fill="#b4b9ca" font-size="16" font-weight="500" text-anchor="middle">−10</text>
+<path d="M523 112L523 337" fill="none" stroke="#32343e" stroke-width="1" stroke-linecap="round"/>
+<text x="523" y="363" fill="#b4b9ca" font-size="16" font-weight="500" text-anchor="middle">−5</text>
+<path d="M628 112L628 337" fill="none" stroke="#878da4" stroke-width="2" stroke-linecap="round"/>
+<text x="628" y="363" fill="#b4b9ca" font-size="16" font-weight="500" text-anchor="middle">0</text>
+<path d="M733 112L733 337" fill="none" stroke="#32343e" stroke-width="1" stroke-linecap="round"/>
+<text x="733" y="363" fill="#b4b9ca" font-size="16" font-weight="500" text-anchor="middle">+5</text>
+<path d="M838 112L838 337" fill="none" stroke="#32343e" stroke-width="1" stroke-linecap="round"/>
+<text x="838" y="363" fill="#b4b9ca" font-size="16" font-weight="500" text-anchor="middle">+10</text>
+<path d="M32 223L964 223" fill="none" stroke="#333540" stroke-width="1" stroke-linecap="round"/>
+<text x="32" y="153" fill="#f5f5f7" font-size="20" font-weight="650" text-anchor="start">Main</text>
+<text x="32" y="180" fill="#b1b6c6" font-size="16" font-weight="500" text-anchor="start">n = 20,160</text>
+<text x="227" y="151" fill="#fe8e9f" font-size="19" font-weight="700" text-anchor="start">Z</text>
+<path d="M691.6 144L749.72 144" fill="none" stroke="#fe8e9f" stroke-width="3" stroke-linecap="round"/>
+<path d="M691.6 137L691.6 151" fill="none" stroke="#fe8e9f" stroke-width="2" stroke-linecap="round"/>
+<path d="M749.72 137L749.72 151" fill="none" stroke="#fe8e9f" stroke-width="2" stroke-linecap="round"/>
+<circle cx="720.71" cy="144" r="6" fill="#fe8e9f" stroke="#101116" stroke-width="1.5"/>
+<text x="765.72" y="150" fill="#fe8e9f" font-size="18" font-weight="650" text-anchor="start">+4.41</text>
+<text x="227" y="194" fill="#4ee1bf" font-size="19" font-weight="700" text-anchor="start">M</text>
+<path d="M327.08 187L367.27 187" fill="none" stroke="#4ee1bf" stroke-width="3" stroke-linecap="round"/>
+<path d="M327.08 180L327.08 194" fill="none" stroke="#4ee1bf" stroke-width="2" stroke-linecap="round"/>
+<path d="M367.27 180L367.27 194" fill="none" stroke="#4ee1bf" stroke-width="2" stroke-linecap="round"/>
+<circle cx="347.06" cy="187" r="6" fill="#4ee1bf" stroke="#101116" stroke-width="1.5"/>
+<text x="383.27" y="193" fill="#4ee1bf" font-size="18" font-weight="650" text-anchor="start">−13.38</text>
+<text x="32" y="269" fill="#f5f5f7" font-size="20" font-weight="650" text-anchor="start">Replication</text>
+<text x="32" y="296" fill="#b1b6c6" font-size="16" font-weight="500" text-anchor="start">n = 9,600</text>
+<text x="227" y="267" fill="#fe8e9f" font-size="19" font-weight="700" text-anchor="start">Z</text>
+<path d="M675.25 260L759.93 260" fill="none" stroke="#fe8e9f" stroke-width="3" stroke-linecap="round"/>
+<path d="M675.25 253L675.25 267" fill="none" stroke="#fe8e9f" stroke-width="2" stroke-linecap="round"/>
+<path d="M759.93 253L759.93 267" fill="none" stroke="#fe8e9f" stroke-width="2" stroke-linecap="round"/>
+<circle cx="717.69" cy="260" r="6" fill="#fe8e9f" stroke="#101116" stroke-width="1.5"/>
+<text x="775.93" y="266" fill="#fe8e9f" font-size="18" font-weight="650" text-anchor="start">+4.27</text>
+<text x="227" y="310" fill="#4ee1bf" font-size="19" font-weight="700" text-anchor="start">M</text>
+<path d="M316.52 303L375.6 303" fill="none" stroke="#4ee1bf" stroke-width="3" stroke-linecap="round"/>
+<path d="M316.52 296L316.52 310" fill="none" stroke="#4ee1bf" stroke-width="2" stroke-linecap="round"/>
+<path d="M375.6 296L375.6 310" fill="none" stroke="#4ee1bf" stroke-width="2" stroke-linecap="round"/>
+<circle cx="345.81" cy="303" r="6" fill="#4ee1bf" stroke="#101116" stroke-width="1.5"/>
+<text x="391.6" y="309" fill="#4ee1bf" font-size="18" font-weight="650" text-anchor="start">−13.44</text>
+<text x="32" y="395" fill="#c3c8d4" font-size="16" font-weight="500" text-anchor="start">Z · Start at source&#160;&#160;&#160;&#160;&#160;&#160;M · Start at source and matches</text>
+<text x="964" y="395" fill="#c3c8d4" font-size="16" font-weight="500" text-anchor="end">96% simultaneous bounds</text>
+</g></svg>
