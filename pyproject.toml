@@ -1,10 +1,13 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "cascading-forgetting"
 version = "1.0.0"
+authors = [{name = "Dmitrii Fedorov"}]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 description = "Replay and evaluate memory revocation under incomplete provenance"
 requires-python = ">=3.11"
 
