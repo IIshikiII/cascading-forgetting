@@ -2,9 +2,20 @@
 
 # Research data
 
-No download is needed for the [worked example](sample/history.json) or the [paired exposure results](../experiments/r1/README.md). The demonstration has a separate [corpus](../demo/data/).
+The repository includes the [paired counts](../experiments/r1/README.md) needed to recalculate exposure. The archives let you check individual outcomes and rescore model responses. The demonstration has a separate [corpus](../demo/data/).
 
 The dataset has a reserved DOI, `10.5281/zenodo.25593018`. Access to the full archives is limited to the owner and invited reviewers until publication on Zenodo. The dataset is licensed under [CC BY 4.0](LICENSE).
+
+## Read a result without running code
+
+In [history `r1-main-00018`](sample/history.json), ticket 78954 leads to a decision on work order 422. Search finds the summary that carries the invalid information. Does the decision still appear in the agent's next prompt?
+
+| Starting points for traversal | 10 random links missing | Both inputs missing at each of 5 summaries |
+| --- | --- | --- |
+| Source only (Z) | No | Yes |
+| Source and search matches (M) | No | No |
+
+Both graphs retain 30 links. In the second graph, Z cannot reach the decision through the summary. M starts again at the summary and reaches the decision. This table shows one selected example. The [full comparison](../docs/results.md) covers both cohorts.
 
 ## Packages
 

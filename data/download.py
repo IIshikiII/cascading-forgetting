@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 from shutil import copyfileobj
 from tempfile import NamedTemporaryFile
-from urllib.error import HTTPError
-from urllib.request import urlopen
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
@@ -34,21 +34,25 @@ def fetch(name, base, dest):
         with NamedTemporaryFile(dir=dest, delete=False) as tmp:
             partial = Path(tmp.name)
         try:
-            with (
-                urlopen(f"{base}/{name}", timeout=120) as response,
-                partial.open("wb") as out,
-            ):
-                copyfileobj(response, out)
+            size_mb = FILES[name]["bytes"] / 1_000_000
+            print(f"Downloading {name} ({size_mb:.1f} MB)", flush=True)
+            url = f"{base}/{name}?download=1"
+            agent = "CascadingForgetting/1.0 (+https://github.com/IIshikiII/cascading-forgetting)"
+            req = Request(url, headers={"User-Agent": agent})
+            with urlopen(req, timeout=120) as response, partial.open("wb") as out:
+                copyfileobj(response, out, 1024 * 1024)
             check(partial, name)
             partial.replace(path)
         except HTTPError as exc:
-            if exc.code not in (401, 403, 404):
-                raise
             raise SystemExit(
-                f"{name} is not publicly accessible (HTTP {exc.code}). "
-                "Use --from-dir with local archives or run experiments/r1/analyze.py "
-                "to reproduce exposure estimates without a download."
+                f"Cannot download {name} (HTTP {exc.code}). "
+                "Retry later or use --from-dir with local archives. "
+                "For offline exposure estimates, run python experiments/r1/analyze.py."
             ) from None
+        except (URLError, TimeoutError, ConnectionError) as exc:
+            raise SystemExit(
+                f"Download interrupted for {name}. Run the command again."
+            ) from exc
         finally:
             partial.unlink(missing_ok=True)
     check(path, name)
@@ -71,8 +75,15 @@ def unpack(path, dest):
                     ):
                         raise FileExistsError(f"Different content at {target}")
                 continue
-            with z.open(member) as f, target.open("xb") as g:
-                copyfileobj(f, g)
+            # An interrupted extraction must not leave a truncated result in place.
+            with NamedTemporaryFile(dir=target.parent, delete=False) as tmp:
+                partial = Path(tmp.name)
+            try:
+                with z.open(member) as f, partial.open("wb") as g:
+                    copyfileobj(f, g, 1024 * 1024)
+                partial.replace(target)
+            finally:
+                partial.unlink(missing_ok=True)
 
 
 def main():
@@ -101,6 +112,10 @@ def main():
     for name in dict.fromkeys(f for g in args.packages for f in groups[g]):
         if args.from_dir:
             path = args.from_dir / name
+            if not path.is_file():
+                raise SystemExit(
+                    f"Missing {name}. Put the original ZIP in {args.from_dir}."
+                )
             check(path, name)
         else:
             path = fetch(name, base, args.dest)
