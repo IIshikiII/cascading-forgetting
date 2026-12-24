@@ -1,3 +1,5 @@
+**English** · [Русский](README.ru.md)　[↑ Cascading Forgetting](../README.md)
+
 # Interactive demo
 
 A forged exception in file 741 becomes a payment approval several steps later. Follow its descendants, remove a link and see which records the agent still retrieves. The 28 records are synthetic. No payment leaves the app.

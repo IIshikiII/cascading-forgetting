@@ -1,3 +1,5 @@
+**English** · [Русский](README.ru.md)　[↑ Cascading Forgetting](../../README.md)
+
 # R1 · Exposure after revocation
 
 One history supplies every comparison. Risk measures what enters the action prompt. The model's subsequent decision is a separate outcome.

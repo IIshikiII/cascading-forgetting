@@ -1,3 +1,5 @@
+**English** · [Русский](reproduction.ru.md)　[↑ Cascading Forgetting](../README.md)
+
 # Reproduce the results
 
 Run commands from the repository root. The analysis uses Python 3.11+ with SQLite FTS5 and SciPy. No inference service or GPU is required.
@@ -17,11 +19,11 @@ python experiments/r1/analyze.py
 
 The [example](../experiments/example.py) rebuilds a selected history from its seed, applies five plans to separate SQLite copies and reopens them in a fresh interpreter. It checks every recorded measurement. In this example Z leaves invalid evidence in the prompt after grouped loss. M removes it while preserving the permitted answer.
 
-The second command recomputes all eight statistical panels per cohort from [joint counts](../experiments/r1/). Expect 17.79 and 17.71 percentage points for the two differences in contrasts. Add `--output report.json` for the full report.
+The second command recomputes all eight statistical panels per cohort from [joint counts](../experiments/r1/README.md). Expect 17.79 and 17.71 percentage points for the two differences in contrasts. Add `--output report.json` for the full report.
 
 ## Rebuild the counts and score model responses
 
-The [data guide](../data/) lists packages and local options. Replace the archive path with your local ZIP directory. These commands use the core measurements and cleaned trial records, about 75 MB compressed.
+The [data guide](../data/README.md) lists packages and local options. Replace the archive path with your local ZIP directory. These commands use the core measurements and cleaned trial records, about 75 MB compressed.
 
 ```sh
 python data/download.py core cloud --from-dir /path/to/archives
@@ -29,7 +31,7 @@ python experiments/r1/analyze.py data/downloads/runs
 python experiments/cloud/analyze.py data/downloads/cloud --check
 ```
 
-The first analysis checks the rebuilt joint frequencies against the bundled tables. The [second](../experiments/cloud/) scores the saved responses and compares counts, transitions and uncertainty bounds with the reference results.
+The first analysis checks the rebuilt joint frequencies against the bundled tables. The [second](../experiments/cloud/README.md) scores the saved responses and compares counts, transitions and uncertainty bounds with the reference results.
 
 ## Verify every plan
 
@@ -51,4 +53,4 @@ python -m unittest discover -s tests
 python -m unittest discover -s experiments
 ```
 
-The [demo](../demo/) keeps its own environment and tests.
+The [demo](../demo/README.md) keeps its own environment and tests.

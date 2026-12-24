@@ -1,6 +1,10 @@
+**English** · [Русский](README.ru.md)　[↑ Cascading Forgetting](../README.md)
+
 # Research data
 
-No download is needed for the [worked example](sample/history.json) or the [paired exposure results](../experiments/r1/). The demonstration has a separate [corpus](../demo/data/).
+No download is needed for the [worked example](sample/history.json) or the [paired exposure results](../experiments/r1/README.md). The demonstration has a separate [corpus](../demo/data/).
+
+The dataset has a reserved DOI, `10.5281/zenodo.25593018`. Access to the full archives is limited to the owner and invited reviewers until publication on Zenodo. The dataset is licensed under [CC BY 4.0](LICENSE).
 
 ## Packages
 
@@ -25,7 +29,7 @@ From the repository root, substitute the folder containing the ZIP files.
 python data/download.py core cloud --from-dir /path/to/archives
 ```
 
-The loader checks the files against the manifest before extraction. By default it writes to `data/downloads/`. Use `--dest` to change that location. For a published Zenodo record, replace `--from-dir /path/to/archives` with `--record` and the numeric record ID.
+The loader checks the files against the manifest before extraction. By default it writes to `data/downloads/`. Use `--dest` to change that location. After publication on Zenodo, omit `--from-dir /path/to/archives` to download directly.
 
 ## Follow one history
 
@@ -41,6 +45,6 @@ The two directories with the same cohort and batch number belong together. Each 
 | `paired/readings.jsonl` | Accessible IDs and prompt excerpts after restart |
 | `paired/measures.jsonl` | Exposure R, useful field U and lost support H |
 
-Here `input` and `paired` abbreviate directories such as `runs/r1-main-input-001` and `runs/r1-main-paired-001`. A timestamp ending in `_ns` measures elapsed nanoseconds.
+Here `input` and `paired` abbreviate directories such as `runs/r1-main-input-001` and `runs/r1-main-paired-001`. A duration ending in `_ns` measures elapsed nanoseconds.
 
-[Reproduction commands](../docs/reproduction.md) · [C1 and C2 data fields](../experiments/cloud/)
+[Reproduction commands](../docs/reproduction.md) · [C1 and C2 data fields](../experiments/cloud/README.md)

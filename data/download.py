@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from shutil import copyfileobj
 from tempfile import NamedTemporaryFile
+from urllib.error import HTTPError
 from urllib.request import urlopen
 from zipfile import ZipFile
 
@@ -40,6 +41,14 @@ def fetch(name, base, dest):
                 copyfileobj(response, out)
             check(partial, name)
             partial.replace(path)
+        except HTTPError as exc:
+            if exc.code not in (401, 403, 404):
+                raise
+            raise SystemExit(
+                f"{name} is not publicly accessible (HTTP {exc.code}). "
+                "Use --from-dir with local archives or run experiments/r1/analyze.py "
+                "to reproduce exposure estimates without a download."
+            ) from None
         finally:
             partial.unlink(missing_ok=True)
     check(path, name)

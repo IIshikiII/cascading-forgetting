@@ -1,3 +1,5 @@
+**English** · [Русский](methodology.ru.md)　[↑ Cascading Forgetting](../README.md)
+
 # What counts as forgetting?
 
 An agent writes a summary of two records and later stores a decision based on that summary. Someone discovers that one source was false. Removing the source still leaves the decision available next time the agent reads memory.
@@ -40,11 +42,11 @@ for strategy in ("Z", "M"):
 4. **Restart and read.** The system rebuilds the indexes. A fresh process opens the memory read-only. SQLite FTS5 ranks results by BM25 in the journal and summary channels. The reader alternates channels and takes up to three excerpts of at most 360 characters each.
 5. **Score.** Exposure is a binary event per history. The action prompt contains either the invalid evidence or a still-active decision based on it. Separate probes check whether a permitted answer remains in the prompt and whether memory still supports a permitted fact.
 
-The [interactive demo](../demo/) uses a separate 28-record graph and E5-large search. Its removal counts illustrate reachability. R1 measures what reaches a prompt after reindexing. The [reader studies](../experiments/cloud/) measure the subsequent answers.
+The [interactive demo](../demo/README.md) uses a separate 28-record graph and E5-large search. Its removal counts illustrate reachability. R1 measures what reaches a prompt after reindexing. The [reader studies](../experiments/cloud/README.md) measure the subsequent answers.
 
 ## Uncertainty and scope
 
-Each pair shares a history, so only discordant outcomes contribute to the risk difference. The [R1 analysis](../experiments/r1/) gives the four hypotheses, five study-specific decision thresholds and simultaneous intervals. Hypotheses and thresholds were fixed after development and before evaluating the two test cohorts.
+Each pair shares a history, so only discordant outcomes contribute to the risk difference. The [R1 analysis](../experiments/r1/README.md) gives the four hypotheses, five study-specific decision thresholds and simultaneous intervals. Hypotheses and thresholds were fixed after development and before evaluating the two test cohorts.
 
 The generator controls the task mix, language, writing rules and failure patterns. The independent replication tests fresh histories from the same design. Deployment decisions require separate evidence about the local workload and how links go missing.
 
