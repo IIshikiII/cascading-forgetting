@@ -23,10 +23,10 @@ python experiments/r1/analyze.py
 
 ## Пересчёт по отдельным историям и ответам моделей
 
-Для этой проверки нужны [архивы данных](../data/README.ru.md) общим объёмом около 75 МБ. Замените `/path/to/archives` на путь к папке с ZIP-файлами.
+Для проверки нужны [три архива](../data/README.ru.md) общим объёмом около 75 МБ. Вставьте закрытую ссылку на черновик Zenodo по запросу программы. Если архивы уже скачаны, в командах загрузки замените `--preview` на `--from-dir /путь/к/архивам`.
 
 ```sh
-python data/download.py core cloud --from-dir /path/to/archives
+python data/download.py core cloud --preview
 python experiments/r1/analyze.py data/downloads/runs
 python experiments/cloud/analyze.py data/downloads/cloud --check
 ```
@@ -38,7 +38,7 @@ python experiments/cloud/analyze.py data/downloads/cloud --check
 Для архивов и распакованных данных потребуется около 26 ГБ свободного места. Программа заново выполняет поиск и обход по исходным записям, сохранённым оценкам сходства E5 и видимым связям. Она сверяет списки отзыва с журналом действий, сравнивает контрольные суммы до и после перезапуска и пересчитывает показатели по сохранённым выдачам. Заново получать векторы и ответы моделей не нужно.
 
 ```sh
-python data/download.py all --from-dir /path/to/archives
+python data/download.py all --preview
 for cohort in main repeat transfer; do
   python experiments/verify.py data/downloads/runs --cohort "$cohort" --jobs 4
 done

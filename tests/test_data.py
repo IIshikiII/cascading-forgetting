@@ -73,3 +73,46 @@ class DownloadTests(unittest.TestCase):
             ],
             [0, 1, 0, 0],
         )
+
+    def test_preview_requires_hidden_input(self):
+        with (
+            patch.object(download, "getpass", side_effect=download.GetPassWarning),
+            patch.object(download, "build_opener") as opener,
+            self.assertRaisesRegex(SystemExit, "interactive terminal"),
+        ):
+            download.preview_session(42)
+        opener.assert_not_called()
+
+    def test_preview_link_restricted_to_the_pinned_record(self):
+        for link in (
+            "https://example.org/records/42?token=example",
+            "http://zenodo.org/records/42?token=example",
+            "https://zenodo.org/records/41?token=example",
+            "https://zenodo.org/records/42",
+        ):
+            with (
+                self.subTest(link=link),
+                patch.object(download, "getpass", return_value=link),
+                patch.object(download, "build_opener") as opener,
+                self.assertRaises(SystemExit),
+            ):
+                download.preview_session(42)
+            opener.assert_not_called()
+
+    def test_preview_link_absent_from_file_request(self):
+        link = "https://zenodo.org/records/42?preview=1&token=example"
+        with (
+            patch.object(download, "getpass", return_value=link),
+            patch.object(download, "build_opener") as opener,
+        ):
+            opener.return_value.open.side_effect = [
+                io.BytesIO(b"SHA256SUMS"),
+                io.BytesIO(self.blob),
+            ]
+            session = download.preview_session(42)
+            download.fetch(
+                self.name, "https://zenodo.org/records/42/files", self.dest, session
+            )
+            request = session.open.call_args.args[0]
+            self.assertNotIn("token=", request.full_url)
+            self.assertIn("preview=1", request.full_url)

@@ -3,16 +3,71 @@
 import argparse
 import hashlib
 import json
+import warnings
+from getpass import GetPassWarning, getpass
 from pathlib import Path
 from shutil import copyfileobj
 from tempfile import NamedTemporaryFile
 from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from urllib.parse import parse_qs, urlencode, urlsplit
+from urllib.request import (
+    HTTPCookieProcessor,
+    HTTPRedirectHandler,
+    Request,
+    build_opener,
+    urlopen,
+)
 from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
 MANIFEST = json.loads((HERE / "manifest.json").read_text())
 FILES = MANIFEST["files"]
+AGENT = "CascadingForgetting/1.0 (+https://github.com/IIshikiII/cascading-forgetting)"
+
+
+class ZenodoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = urlsplit(newurl)
+        if target.scheme != "https" or target.netloc != "zenodo.org":
+            raise SystemExit("Unexpected redirect from Zenodo.")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def preview_session(record):
+    """Exchange the reader's preview link for a session held only in memory."""
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", GetPassWarning)
+        try:
+            link = getpass("Zenodo preview link (hidden): ")
+        except (GetPassWarning, EOFError):
+            raise SystemExit(
+                "Open an interactive terminal to enter the preview link privately."
+            ) from None
+    try:
+        url = urlsplit(link.strip())
+    except ValueError:
+        raise SystemExit("Invalid Zenodo preview link.") from None
+    tokens = parse_qs(url.query).get("token", [])
+    path = f"/records/{record}"
+    if (
+        url.scheme != "https"
+        or url.netloc != "zenodo.org"
+        or url.path.rstrip("/") != path
+        or len(tokens) != 1
+    ):
+        raise SystemExit(f"Expected a Zenodo preview link for record {record}.")
+    opener = build_opener(ZenodoRedirect(), HTTPCookieProcessor())
+    opener.addheaders = [("User-Agent", AGENT)]
+    query = urlencode({"preview": 1, "token": tokens[0]})
+    try:
+        with opener.open(f"https://zenodo.org{path}?{query}", timeout=90) as page:
+            if b"SHA256SUMS" not in page.read():
+                raise SystemExit("Zenodo did not grant preview access. Check the link.")
+    except (URLError, TimeoutError, ConnectionError):
+        raise SystemExit(
+            "Could not open the Zenodo preview. Check the link and retry."
+        ) from None
+    return opener
 
 
 def check(path, name):
@@ -24,7 +79,7 @@ def check(path, name):
     raise ValueError(f"{name} does not match the release manifest")
 
 
-def fetch(name, base, dest):
+def fetch(name, base, dest, session=None):
     path = dest / name
     if not path.exists():
         if not base:
@@ -37,9 +92,11 @@ def fetch(name, base, dest):
             size_mb = FILES[name]["bytes"] / 1_000_000
             print(f"Downloading {name} ({size_mb:.1f} MB)", flush=True)
             url = f"{base}/{name}?download=1"
-            agent = "CascadingForgetting/1.0 (+https://github.com/IIshikiII/cascading-forgetting)"
-            req = Request(url, headers={"User-Agent": agent})
-            with urlopen(req, timeout=120) as response, partial.open("wb") as out:
+            if session:
+                url += "&preview=1"
+            open_url = session.open if session else urlopen
+            req = Request(url, headers={"User-Agent": AGENT})
+            with open_url(req, timeout=120) as response, partial.open("wb") as out:
                 copyfileobj(response, out, 1024 * 1024)
             check(partial, name)
             partial.replace(path)
@@ -102,6 +159,11 @@ def main():
     src.add_argument(
         "--from-dir", type=Path, help="Use local ZIPs without any network requests"
     )
+    src.add_argument(
+        "--preview",
+        action="store_true",
+        help="Prompt for a private Zenodo preview link",
+    )
     args = parser.parse_args()
     args.dest.mkdir(parents=True, exist_ok=True)
     base = (
@@ -109,7 +171,11 @@ def main():
         if args.record
         else MANIFEST.get("mirror")
     )
-    for name in dict.fromkeys(f for g in args.packages for f in groups[g]):
+    names = list(dict.fromkeys(f for g in args.packages for f in groups[g]))
+    session = None
+    if args.preview and any(not (args.dest / name).exists() for name in names):
+        session = preview_session(args.record)
+    for name in names:
         if args.from_dir:
             path = args.from_dir / name
             if not path.is_file():
@@ -118,7 +184,7 @@ def main():
                 )
             check(path, name)
         else:
-            path = fetch(name, base, args.dest)
+            path = fetch(name, base, args.dest, session)
         print(f"Verified {name}", flush=True)
         unpack(path, args.dest)
 

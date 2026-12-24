@@ -73,6 +73,8 @@ With Python and SciPy, the [paired counts](experiments/r1/README.md) reproduce b
 python experiments/r1/analyze.py
 ```
 
+The [data guide](data/README.md) walks through one case without running code. To check the original observations, use the separately shared Zenodo preview link. Three ZIPs totaling about 75 MB cover the main results.
+
 [Replay one recorded history](docs/reproduction.md) or [verify all recorded plans](docs/reproduction.md#verify-every-plan).
 
 ## Citation and licenses

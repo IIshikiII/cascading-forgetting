@@ -23,10 +23,10 @@ The second command recomputes all eight statistical panels per cohort from [join
 
 ## Rebuild the counts and score model responses
 
-The [data guide](../data/README.md) lists packages and local options. Replace the archive path with your local ZIP directory. These commands use the core measurements and cleaned trial records, about 75 MB compressed.
+These checks use about 75 MB of [data](../data/README.md). Paste the private Zenodo preview link when prompted. If you have local ZIPs, replace `--preview` with `--from-dir /path/to/archives` in either download command.
 
 ```sh
-python data/download.py core cloud --from-dir /path/to/archives
+python data/download.py core cloud --preview
 python experiments/r1/analyze.py data/downloads/runs
 python experiments/cloud/analyze.py data/downloads/cloud --check
 ```
@@ -38,7 +38,7 @@ The first analysis checks the rebuilt joint frequencies against the bundled tabl
 Allow 26 GB of free storage for all archives and unpacked data. The full audit reconstructs search and traversal from the stored inputs and E5 similarities. It checks each plan against the action log, compares snapshot digests before and after restart and recalculates the measurements from recorded windows. It does not regenerate embeddings or model replies.
 
 ```sh
-python data/download.py all --from-dir /path/to/archives
+python data/download.py all --preview
 for cohort in main repeat transfer; do
   python experiments/verify.py data/downloads/runs --cohort "$cohort" --jobs 4
 done

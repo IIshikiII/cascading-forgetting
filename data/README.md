@@ -4,7 +4,7 @@
 
 The repository includes the [paired counts](../experiments/r1/README.md) needed to recalculate exposure. The archives let you check individual outcomes and rescore model responses. The demonstration has a separate [corpus](../demo/data/).
 
-The dataset has a reserved DOI, `10.5281/zenodo.25593018`. Access to the full archives is limited to the owner and invited reviewers until publication on Zenodo. The dataset is licensed under [CC BY 4.0](LICENSE).
+The dataset has a reserved DOI, `10.5281/zenodo.25593018`. The record is a draft. Its archives require a separately shared Zenodo preview link. The dataset is licensed under [CC BY 4.0](LICENSE).
 
 ## Read a result without running code
 
@@ -34,15 +34,17 @@ The main windows package consists of seven independent ZIPs. Use `r1-main-window
 
 Cohort names are `main`, `repeat` and `transfer`. Each part unpacks into a shared folder. The IDs in these synthetic histories are local to the study. Source records and model prompts remain in Russian.
 
-## Use downloaded archives
+## Download and verify
 
-From the repository root, substitute the folder containing the ZIP files.
+If you have a Zenodo preview link, run this command from the repository root.
 
 ```sh
-python data/download.py core cloud --from-dir /path/to/archives
+python data/download.py core cloud --preview
 ```
 
-The loader checks the files against the manifest before extraction. By default it writes to `data/downloads/`. Use `--dest` to change that location. After publication on Zenodo, omit `--from-dir /path/to/archives` to download directly.
+Paste the full link at the hidden prompt and press Enter. The loader keeps it in memory only. This downloads `r1-main.zip`, `r1-repeat.zip` and `cloud.zip`. Replace `core cloud` with `all` for the complete dataset.
+
+If you already have the ZIPs, replace `--preview` with `--from-dir /path/to/archives`. In both cases the loader verifies SHA-256 checksums before extracting to `data/downloads/`. Use `--dest` to change that location.
 
 ## Follow one history
 
