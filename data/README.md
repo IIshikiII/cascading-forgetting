@@ -17,7 +17,9 @@ The [manifest](manifest.json) pins the byte length and SHA-256 of each ZIP. Choo
 | `r1-transfer` | 1.4 MB | Additional task variants with reversed channel order |
 | `r1-<cohort>-traces` | 5–192 MB each | Generator seeds, true and visible dependencies, search scores and withdrawal plans |
 | `r1-<cohort>-windows` | 18–481 MB each | Retrieved records, ranks, index checks and restart checks |
-| `all` | 1.09 GB | All ten archives, 22.17 GB unpacked |
+| `all` | 1.09 GB | All 16 archives, 22.17 GB unpacked |
+
+The main windows package consists of seven independent ZIPs. Use `r1-main-windows` for the full set or, for example, `r1-main-windows-001-012` for the first twelve batches. You can rerun a download to reuse verified files.
 
 Cohort names are `main`, `repeat` and `transfer`. Each part unpacks into a shared folder. The IDs in these synthetic histories are local to the study. Source records and model prompts remain in Russian.
 

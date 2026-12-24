@@ -79,6 +79,7 @@ def main():
     groups = {
         "core": ["r1-main.zip", "r1-repeat.zip"],
         "cloud": ["cloud.zip"],
+        "r1-main-windows": [k for k in FILES if k.startswith("r1-main-windows-")],
         "all": list(FILES),
         **{k.removesuffix(".zip"): [k] for k in FILES},
     }

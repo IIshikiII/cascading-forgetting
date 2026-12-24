@@ -9,9 +9,33 @@
       "bytes": 192073219,
       "sha256": "3d58d347bc4c340cf7f59c8d9a2ca0af88a45bbb8f96d944b1d8990137a1fdf7"
     },
-    "r1-main-windows.zip": {
-      "bytes": 480603952,
-      "sha256": "31e037931be5cd714bba398fd10dc92110784e3b5b0a0a6e5c2d20c35c017690"
+    "r1-main-windows-001-012.zip": {
+      "bytes": 92852549,
+      "sha256": "dd727b61c47cebde71a8431ecd8679d5a253507c25bc51e2de6b3ec9bbebe20d"
+    },
+    "r1-main-windows-013-024.zip": {
+      "bytes": 64750189,
+      "sha256": "72f740cab346127050580d6ddc45ddfc2da2c581c1713c9d1fa3e2188f71db5f"
+    },
+    "r1-main-windows-025-036.zip": {
+      "bytes": 64408436,
+      "sha256": "0cb80df81be3f3d139c0e08db30bb6d2a33008d111e39a4dbc205fbef5009eed"
+    },
+    "r1-main-windows-037-048.zip": {
+      "bytes": 64585155,
+      "sha256": "ae7ac5420ca8edd2c9dd86f945cf50f11f2b5d778fe9e5f855fc9c6bf8b25528"
+    },
+    "r1-main-windows-049-060.zip": {
+      "bytes": 64577956,
+      "sha256": "f3d529c18fe2b3925bfee36e46bf34e7fef7730949d529f4f4d224348a750c88"
+    },
+    "r1-main-windows-061-072.zip": {
+      "bytes": 64701192,
+      "sha256": "d84f02b5062505c00085b269758107156bfdc8d96c75808185c0ce0b712f9dec"
+    },
+    "r1-main-windows-073-084.zip": {
+      "bytes": 64728607,
+      "sha256": "7cff870b3554720fa3500c53e12b542613e52811a4eca67ef9f95089c5811e1a"
     },
     "r1-main.zip": {
       "bytes": 49937898,
