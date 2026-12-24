@@ -1,0 +1,46 @@
+# Research data
+
+No download is needed for the [worked example](sample/history.json) or the [paired exposure results](../experiments/r1/). The demonstration has a separate [corpus](../demo/data/).
+
+## Packages
+
+The [manifest](manifest.json) pins the byte length and SHA-256 of each ZIP. Choose the smallest set for the question you want to check.
+
+| Package | Download | What it contains |
+| --- | ---: | --- |
+| `core` | 73.7 MB | R1 main and replication snapshots and measurements |
+| `cloud` | 1.0 MB | C1 and C2 prompts, replies and scoring fields |
+| `r1-transfer` | 1.4 MB | Additional task variants with reversed channel order |
+| `r1-<cohort>-traces` | 5–192 MB each | Generator seeds, true and visible dependencies, search scores and withdrawal plans |
+| `r1-<cohort>-windows` | 18–481 MB each | Retrieved records, ranks, index checks and restart checks |
+| `all` | 1.09 GB | All ten archives, 22.17 GB unpacked |
+
+Cohort names are `main`, `repeat` and `transfer`. Each part unpacks into a shared folder. The IDs in these synthetic histories are local to the study. Source records and model prompts remain in Russian.
+
+## Use downloaded archives
+
+From the repository root, substitute the folder containing the ZIP files.
+
+```sh
+python data/download.py core cloud --from-dir /path/to/archives
+```
+
+The loader checks the files against the manifest before extraction. By default it writes to `data/downloads/`. Use `--dest` to change that location. For a published Zenodo record, replace `--from-dir /path/to/archives` with `--record` and the numeric record ID.
+
+## Follow one history
+
+The two directories with the same cohort and batch number belong together. Each JSONL line represents one history. Join on `id`.
+
+| File | Fields to inspect |
+| --- | --- |
+| `input/public.jsonl` | Root record and visible documents before revocation |
+| `input/features.jsonl` | E5 similarities keyed by document |
+| `input/truth/trace.jsonl` | Scenario, seed, questions, actual writes, used inputs, neutral control and field dependencies |
+| `input/truth/masks.jsonl` | Edges visible under each loss pattern |
+| `paired/actions.jsonl` | Search results, reachable versions and additional removals by strategy |
+| `paired/readings.jsonl` | Accessible IDs and prompt excerpts after restart |
+| `paired/measures.jsonl` | Exposure R, useful field U and lost support H |
+
+Here `input` and `paired` abbreviate directories such as `runs/r1-main-input-001` and `runs/r1-main-paired-001`. A timestamp ending in `_ns` measures elapsed nanoseconds.
+
+[Reproduction commands](../docs/reproduction.md) · [C1 and C2 data fields](../experiments/cloud/)

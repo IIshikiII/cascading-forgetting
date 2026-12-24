@@ -1,0 +1,44 @@
+{
+  "files": {
+    "cloud.zip": {
+      "bytes": 989487,
+      "sha256": "1ebef64a065e3203bfa3c0f5f940b119f201eb340535b73061e5c5da97891731"
+    },
+    "r1-main-traces.zip": {
+      "bytes": 192073219,
+      "sha256": "3d58d347bc4c340cf7f59c8d9a2ca0af88a45bbb8f96d944b1d8990137a1fdf7"
+    },
+    "r1-main-windows.zip": {
+      "bytes": 480603952,
+      "sha256": "31e037931be5cd714bba398fd10dc92110784e3b5b0a0a6e5c2d20c35c017690"
+    },
+    "r1-main.zip": {
+      "bytes": 49937898,
+      "sha256": "b8cf87f05f304fb6ae0567a27fb2e1d5ffdd370b1e35f782f4eae4c14cc677f1"
+    },
+    "r1-repeat-traces.zip": {
+      "bytes": 91566994,
+      "sha256": "82838de058d9c3f25bf1aabe351b7c5a603b16e468514407e6caff662825a20f"
+    },
+    "r1-repeat-windows.zip": {
+      "bytes": 229365466,
+      "sha256": "222b3d2f29b6439d2e146911d67f45a7ddbb8d7cf4752f537192e180f75660e5"
+    },
+    "r1-repeat.zip": {
+      "bytes": 23788429,
+      "sha256": "e4e22e6d6b91b410b5b30d49fe8e580644b883f6bb5053cd39480fcda35d868d"
+    },
+    "r1-transfer-traces.zip": {
+      "bytes": 5445987,
+      "sha256": "60cf523c8b0c652fef20cb59940c876ae1d9d46071a32d21459125c4b6a53072"
+    },
+    "r1-transfer-windows.zip": {
+      "bytes": 18339899,
+      "sha256": "0f200cd922dd7572c41ad7538b4b5ce468ac8fd3aec55dff32d5c37c960ebd7e"
+    },
+    "r1-transfer.zip": {
+      "bytes": 1400364,
+      "sha256": "ae18e3b1845522ac509fe0e1e3468485fb1599140b71e76d7dc276590c7ce51a"
+    }
+  }
+}

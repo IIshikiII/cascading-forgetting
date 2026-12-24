@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the version of the software used in your analysis."
+title: "Cascading Forgetting"
+type: software
+authors:
+  - name: "IIshikiII"
+    website: "https://github.com/IIshikiII"
+repository-code: "https://github.com/IIshikiII/cascading-forgetting"
+abstract: "An interactive demonstration and paired experiments on the effects of missing provenance links on revocation in agent memory."
+keywords:
+  - data provenance
+  - agent memory
+  - selective forgetting
+  - retrieval
