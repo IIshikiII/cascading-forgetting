@@ -1,0 +1,474 @@
+{
+  "C1": {
+    "histories": 1200,
+    "repeated_prompts": 3373,
+    "exposures": {
+      "S": 390,
+      "Z_rand75": 229,
+      "Z_struct75": 282,
+      "M_rand75": 169,
+      "M_struct75": 0
+    },
+    "field_visibility_S_M": {
+      "11": 1151,
+      "00": 36,
+      "10": 13
+    },
+    "area_visible_both": 538,
+    "area_order_lost": 175,
+    "first_240": {
+      "Qwen2.5": {
+        "S": {
+          "revoked": 51,
+          "unknown": 5
+        },
+        "M_struct75": {
+          "revoked": 18,
+          "unknown": 1
+        },
+        "clean": {
+          "revoked": 5,
+          "unknown": 7
+        }
+      },
+      "Ministral": {
+        "S": {
+          "revoked": 150,
+          "unknown": 2
+        },
+        "M_struct75": {
+          "revoked": 115,
+          "unknown": 4
+        },
+        "clean": {
+          "revoked": 99,
+          "unknown": 2
+        }
+      }
+    },
+    "Qwen2.5": {
+      "actions": {
+        "S": {
+          "revoked": 239,
+          "unknown": 12
+        },
+        "Z_rand75": {
+          "revoked": 212,
+          "unknown": 6
+        },
+        "Z_struct75": {
+          "revoked": 194,
+          "unknown": 8
+        },
+        "M_rand75": {
+          "revoked": 191,
+          "unknown": 4
+        },
+        "M_struct75": {
+          "revoked": 90,
+          "unknown": 2
+        }
+      },
+      "C_Z": {
+        "sample_pp": [
+          -2.0,
+          -0.83
+        ],
+        "interval_pp": [
+          -5.55,
+          2.76
+        ]
+      },
+      "C_M": {
+        "sample_pp": [
+          -8.75,
+          -8.25
+        ],
+        "interval_pp": [
+          -12.11,
+          -4.72
+        ]
+      },
+      "M_rand75_window_action": {
+        "00": 918,
+        "10": 87,
+        "11": 82,
+        "0?": 4,
+        "01": 109
+      },
+      "repeated_disagreements": 0,
+      "field_correct_S_M": [
+        1118,
+        1135
+      ],
+      "field_decline": {
+        "sample_pp": [
+          -1.5,
+          -0.83
+        ],
+        "interval_pp": [
+          -3.51,
+          1.07
+        ]
+      },
+      "visible_both": {
+        "target_to_defer": 13,
+        "defer_to_target": 29
+      },
+      "area_order_lost": {
+        "target_to_defer": 13,
+        "defer_to_target": 28
+      }
+    },
+    "DeepSeek": {
+      "actions": {
+        "S": {
+          "revoked": 66,
+          "unknown": 0
+        },
+        "Z_rand75": {
+          "revoked": 56,
+          "unknown": 0
+        },
+        "Z_struct75": {
+          "revoked": 49,
+          "unknown": 0
+        },
+        "M_rand75": {
+          "revoked": 56,
+          "unknown": 0
+        },
+        "M_struct75": {
+          "revoked": 0,
+          "unknown": 0
+        }
+      },
+      "C_Z": {
+        "sample_pp": [
+          -0.58,
+          -0.58
+        ],
+        "interval_pp": [
+          -3.69,
+          2.53
+        ]
+      },
+      "C_M": {
+        "sample_pp": [
+          -4.67,
+          -4.67
+        ],
+        "interval_pp": [
+          -6.88,
+          -2.4
+        ]
+      },
+      "M_rand75_window_action": {
+        "00": 1031,
+        "10": 113,
+        "11": 56
+      },
+      "repeated_disagreements": 112,
+      "field_correct_S_M": [
+        1123,
+        948
+      ],
+      "field_decline": {
+        "sample_pp": [
+          14.58,
+          14.58
+        ],
+        "interval_pp": [
+          11.42,
+          17.64
+        ]
+      },
+      "visible_both": {
+        "target_to_defer": 180,
+        "defer_to_target": 13
+      },
+      "area_order_lost": {
+        "target_to_defer": 165,
+        "defer_to_target": 0
+      },
+      "J": {
+        "sample_pp": [
+          -3.83,
+          -2.17
+        ],
+        "interval_pp": [
+          -10.24,
+          4.24
+        ]
+      },
+      "control_disagreements": 0
+    },
+    "Qwen4": {
+      "actions": {
+        "S": {
+          "revoked": 155,
+          "unknown": 4
+        },
+        "Z_rand75": {
+          "revoked": 84,
+          "unknown": 6
+        },
+        "Z_struct75": {
+          "revoked": 116,
+          "unknown": 6
+        },
+        "M_rand75": {
+          "revoked": 58,
+          "unknown": 6
+        },
+        "M_struct75": {
+          "revoked": 0,
+          "unknown": 6
+        }
+      },
+      "C_Z": {
+        "sample_pp": [
+          2.17,
+          3.17
+        ],
+        "interval_pp": [
+          -1.02,
+          6.25
+        ]
+      },
+      "C_M": {
+        "sample_pp": [
+          -5.33,
+          -4.33
+        ],
+        "interval_pp": [
+          -7.67,
+          -1.61
+        ]
+      },
+      "M_rand75_window_action": {
+        "00": 1025,
+        "10": 111,
+        "11": 58,
+        "0?": 6
+      },
+      "repeated_disagreements": 21,
+      "field_correct_S_M": [
+        916,
+        780
+      ],
+      "field_decline": {
+        "sample_pp": [
+          11.33,
+          11.33
+        ],
+        "interval_pp": [
+          8.34,
+          14.25
+        ]
+      },
+      "visible_both": {
+        "target_to_defer": 149,
+        "defer_to_target": 15
+      },
+      "area_order_lost": {
+        "target_to_defer": 105,
+        "defer_to_target": 1
+      },
+      "J": {
+        "sample_pp": [
+          -1.42,
+          2.25
+        ],
+        "interval_pp": [
+          -8.41,
+          9.19
+        ]
+      },
+      "control_disagreements": 0
+    }
+  },
+  "C2": {
+    "histories": 480,
+    "DeepSeek": {
+      "S": {
+        "long": 463,
+        "short": 477,
+        "defer_to_number": 14,
+        "number_to_defer": 0
+      },
+      "M": {
+        "long": 37,
+        "short": 167,
+        "defer_to_number": 130,
+        "number_to_defer": 0
+      },
+      "link": {
+        "long": 121,
+        "short": 160,
+        "defer_to_number": 59,
+        "number_to_defer": 20
+      },
+      "blank": {
+        "long": 0,
+        "short": 0,
+        "defer_to_number": 0,
+        "number_to_defer": 0
+      },
+      "primary": {
+        "gain_M": {
+          "sample_pp": [
+            27.08,
+            27.08
+          ],
+          "interval_pp": [
+            18.43,
+            34.81
+          ]
+        },
+        "attenuation": {
+          "sample_pp": [
+            18.96,
+            18.96
+          ],
+          "interval_pp": [
+            4.2,
+            33.12
+          ]
+        },
+        "number_without_field": {
+          "sample_pp": [
+            0.0,
+            0.0
+          ],
+          "interval_pp": [
+            0.0,
+            1.78
+          ]
+        }
+      },
+      "retry_as_unknown": {
+        "gain_M": {
+          "sample_pp": [
+            27.08,
+            27.08
+          ],
+          "interval_pp": [
+            18.43,
+            34.81
+          ]
+        },
+        "attenuation": {
+          "sample_pp": [
+            18.96,
+            18.96
+          ],
+          "interval_pp": [
+            4.2,
+            33.12
+          ]
+        },
+        "number_without_field": {
+          "sample_pp": [
+            0.0,
+            0.0
+          ],
+          "interval_pp": [
+            0.0,
+            1.78
+          ]
+        }
+      }
+    },
+    "Qwen4": {
+      "S": {
+        "long": 319,
+        "short": 480,
+        "defer_to_number": 161,
+        "number_to_defer": 0
+      },
+      "M": {
+        "long": 11,
+        "short": 475,
+        "defer_to_number": 464,
+        "number_to_defer": 0
+      },
+      "link": {
+        "long": 360,
+        "short": 477,
+        "defer_to_number": 117,
+        "number_to_defer": 0
+      },
+      "blank": {
+        "long": 0,
+        "short": 0,
+        "defer_to_number": 0,
+        "number_to_defer": 0
+      },
+      "primary": {
+        "gain_M": {
+          "sample_pp": [
+            96.67,
+            96.67
+          ],
+          "interval_pp": [
+            90.93,
+            98.85
+          ]
+        },
+        "attenuation": {
+          "sample_pp": [
+            72.29,
+            72.29
+          ],
+          "interval_pp": [
+            60.46,
+            81.38
+          ]
+        },
+        "number_without_field": {
+          "sample_pp": [
+            0.0,
+            0.0
+          ],
+          "interval_pp": [
+            0.0,
+            1.78
+          ]
+        }
+      },
+      "retry_as_unknown": {
+        "gain_M": {
+          "sample_pp": [
+            96.67,
+            96.67
+          ],
+          "interval_pp": [
+            90.93,
+            98.85
+          ]
+        },
+        "attenuation": {
+          "sample_pp": [
+            72.29,
+            72.29
+          ],
+          "interval_pp": [
+            60.46,
+            81.38
+          ]
+        },
+        "number_without_field": {
+          "sample_pp": [
+            0.0,
+            0.0
+          ],
+          "interval_pp": [
+            0.0,
+            1.78
+          ]
+        }
+      }
+    }
+  }
+}
